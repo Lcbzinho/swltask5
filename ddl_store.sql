@@ -96,3 +96,17 @@ VALUES
   (1, 15, 'Centro-SP', NULL, 10),
   (2, 25, 'Centro-RJ', NULL, 12),
   (3, 40, 'Centro-MG', NULL, 8);
+
+-- Visão: Quantidade total de itens por produto (agregação com JOIN, SUM e GROUP BY)
+CREATE OR REPLACE VIEW "store".vw_product_item_totals AS
+SELECT
+  p.product_id,
+  p.name,
+  COALESCE(SUM(ps.quantity), 0) AS total_items
+FROM "store".product p
+LEFT JOIN "store".product_stock ps ON ps.product_id = p.product_id
+GROUP BY p.product_id, p.name
+ORDER BY p.product_id;
+
+-- Exemplo de consulta utilizando a visão
+-- SELECT * FROM "store".vw_product_item_totals;
